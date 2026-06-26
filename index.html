@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+/>
+
+<title>Cortex IA Ultra</title>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet"
+/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+        135deg,
+        #020617,
+        #0f172a,
+        #111827
+    );
+
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+}
+
+/* HEADER */
+
+header{
+
+    height:78px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 20px;
+
+    background:
+    rgba(15,23,42,.82);
+
+    backdrop-filter:blur(18px);
+
+    border-bottom:
+    1px solid rgba(255,255,255,.06);
+
+    flex-shrink:0;
+}
+
+.logo-area{
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+}
+
+.logo{
+
+    width:54px;
+    height:54px;
+
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:28px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    box-shadow:
+    0 0 30px rgba(37,99,235,.45);
+}
+
+.title h1{
+
+    font-size:22px;
+    font-weight:700;
+
+    background:
+    linear-gradient(
+        135deg,
+        #60a5fa,
+        #c084fc
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.title span{
+
+    color:#94a3b8;
+
+    font-size:12px;
+}
+
+.status{
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    box-shadow:
+    0 0 14px #22c55e;
+}
+
+/* CHAT */
+
+#chat{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:18px;
+
+    scroll-behavior:smooth;
+}
+
+.message{
+
+    max-width:85%;
+
+    padding:15px 18px;
+
+    border-radius:22px;
+
+    line-height:1.7;
+
+    font-size:14px;
+
+    animation:fade .25s ease;
+}
+
+.bot{
+
+    align-self:flex-start;
+
+    background:
+    rgba(30,41,59,.85);
+
+    border-bottom-left-radius:8px;
+}
+
+.user{
+
+    align-self:flex-end;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    border-bottom-right-radius:8px;
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* TYPING */
+
+.typing{
+
+    display:flex;
+    gap:6px;
+}
+
+.typing span{
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#60a5fa;
+
+    animation:typing 1s infinite;
+}
+
+.typing span:nth-child(2){
+    animation-delay:.2s;
+}
+
+.typing span:nth-child(3){
+    animation-delay:.4s;
+}
+
+@keyframes typing{
+
+    0%,100%{
+        opacity:.3;
+        transform:translateY(0);
+    }
+
+    50%{
+        opacity:1;
+        transform:translateY(-5px);
+    }
+
+}
+
+/* FORM */
+
+form{
+
+    display:flex;
+
+    gap:12px;
+
+    padding:15px;
+
+    background:
+    rgba(15,23,42,.94);
+
+    border-top:
+    1px solid rgba(255,255,255,.08);
+}
+
+.input-box{
+
+    flex:1;
+
+    display:flex;
+    align-items:center;
+
+    padding:0 16px;
+
+    border-radius:18px;
+
+    background:
+    rgba(30,41,59,.85);
+}
+
+input{
+
+    width:100%;
+    height:54px;
+
+    border:none;
+    outline:none;
+
+    background:none;
+
+    color:white;
+
+    font-size:14px;
+}
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+button{
+
+    border:none;
+
+    padding:0 24px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .message{
+        max-width:94%;
+    }
+
+    .title h1{
+        font-size:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo-area">
+
+        <div class="logo">
+            🤖
+        </div>
+
+        <div class="title">
+
+            <h1>Cortex IA</h1>
+
+            <span>
+                Inteligência Artificial Ultra
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="status"></div>
+
+</header>
+
+<div id="chat">
+
+    <div class="message bot">
+
+        👋 <b>Olá!</b><br><br>
+
+        Eu sou a <b>Cortex IA Ultra</b>.<br><br>
+
+        Agora estou com um sistema de respostas muito mais inteligente.<br><br>
+
+        Pergunte qualquer coisa.
+
+    </div>
+
+</div>
+
+<form id="chatForm">
+
+    <div class="input-box">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Digite sua mensagem..."
+            autocomplete="off"
+        >
+
+    </div>
+
+    <button
+        type="submit"
+        id="sendBtn"
+    >
+        Enviar
+    </button>
+
+</form>
+
+<script>
+
+/* ELEMENTOS */
+
+const chat =
+document.getElementById("chat");
+
+const form =
+document.getElementById("chatForm");
+
+const input =
+document.getElementById("userInput");
+
+/* ADICIONAR MENSAGEM */
+
+function addMessage(text,sender){
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    `message ${sender}`;
+
+    div.innerHTML = text;
+
+    chat.appendChild(div);
+
+    chat.scrollTop =
+    chat.scrollHeight;
+
+    return div;
+}
+
+/* TYPING */
+
+function createTyping(){
+
+    const div =
+    document.createElement("div");
+
+    div.className =
+    "message bot";
+
+    div.innerHTML =
+    `
+    <div class="typing">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    `;
+
+    chat.appendChild(div);
+
+    chat.scrollTop =
+    chat.scrollHeight;
+
+    return div;
+}
+
+/* IA SUPER MELHORADA */
+
+function cortexAI(question){
+
+    const q =
+    question.toLowerCase();
+
+    /* SAUDAÇÃO */
+
+    if(
+        q.includes("oi") ||
+        q.includes("olá") ||
+        q.includes("opa")
+    ){
+
+        return `
+        👋 Olá!<br><br>
+        Como posso ajudar você hoje?
+        `;
+    }
+
+    /* NOME */
+
+    if(
+        q.includes("quem é você")
+    ){
+
+        return `
+        🤖 Eu sou a Cortex IA Ultra.<br><br>
+        Um assistente inteligente criado para ajudar com:
+        <br><br>
+        • Programação<br>
+        • Estudos<br>
+        • Tecnologia<br>
+        • Ideias criativas<br>
+        • Aplicativos<br>
+        • Jogos<br>
+        • HTML, CSS e JavaScript
+        `;
+    }
+
+    /* HTML */
+
+    if(
+        q.includes("html")
+    ){
+
+        return `
+        💻 HTML é a linguagem usada para criar páginas da web.<br><br>
+
+        Ela estrutura elementos como:
+        <br><br>
+
+        • textos<br>
+        • imagens<br>
+        • botões<br>
+        • formulários<br>
+        • aplicativos web
+        `;
+    }
+
+    /* CSS */
+
+    if(
+        q.includes("css")
+    ){
+
+        return `
+        🎨 CSS é usado para estilizar páginas e aplicativos.<br><br>
+
+        Com CSS você pode:
+        <br><br>
+
+        • mudar cores<br>
+        • criar animações<br>
+        • melhorar o visual<br>
+        • deixar o app moderno
+        `;
+    }
+
+    /* JAVASCRIPT */
+
+    if(
+        q.includes("javascript")
+    ){
+
+        return `
+        ⚡ JavaScript adiciona inteligência e interatividade aos sites.<br><br>
+
+        Ele permite:
+        <br><br>
+
+        • chats<br>
+        • IA<br>
+        • animações<br>
+        • sistemas inteligentes<br>
+        • aplicativos web
+        `;
+    }
+
+    /* APK */
+
+    if(
+        q.includes("apk") ||
+        q.includes("aplicativo") ||
+        q.includes("app")
+    ){
+
+        return `
+        📱 Você pode transformar esse HTML em APK usando:
+        <br><br>
+
+        • AppsGeyser<br>
+        • WebIntoApp<br>
+        • Android Studio<br>
+        • Kodular
+        `;
+    }
+
+    /* IA */
+
+    if(
+        q.includes("inteligência artificial") ||
+        q.includes("ia")
+    ){
+
+        return `
+        🧠 Inteligência Artificial é uma tecnologia capaz de responder perguntas, aprender padrões e automatizar tarefas.<br><br>
+
+        Hoje a IA é usada em:
+        <br><br>
+
+        • chats<br>
+        • aplicativos<br>
+        • jogos<br>
+        • vídeos<br>
+        • robôs<br>
+        • assistentes virtuais
+        `;
+    }
+
+    /* MATEMÁTICA */
+
+    if(
+        q.includes("+") ||
+        q.includes("-") ||
+        q.includes("*") ||
+        q.includes("/")
+    ){
+
+        try{
+
+            const resultado =
+            eval(q);
+
+            return `
+            🧮 Resultado:<br><br>
+            <b>${resultado}</b>
+            `;
+
+        }catch{
+
+        }
+
+    }
+
+    /* HORAS */
+
+    if(
+        q.includes("horas") ||
+        q.includes("hora")
+    ){
+
+        const agora =
+        new Date();
+
+        return `
+        🕒 Agora são:<br><br>
+        <b>${agora.toLocaleTimeString()}</b>
+        `;
+    }
+
+    /* DATA */
+
+    if(
+        q.includes("data")
+    ){
+
+        const agora =
+        new Date();
+
+        return `
+        📅 Hoje é:<br><br>
+        <b>${agora.toLocaleDateString()}</b>
+        `;
+    }
+
+    /* JOGOS */
+
+    if(
+        q.includes("minecraft")
+    ){
+
+        return `
+        ⛏️ Minecraft é um jogo sandbox onde você pode construir, explorar e criar addons personalizados.
+        `;
+    }
+
+    /* FALLBACK INTELIGENTE */
+
+    const respostas = [
+
+        `
+        🤖 Entendi sua pergunta.<br><br>
+
+        Ainda estou evoluindo, mas posso ajudar com tecnologia, programação, aplicativos, HTML, CSS, JavaScript e muito mais.
+        `,
+
+        `
+        🧠 Essa é uma pergunta interessante.<br><br>
+
+        Tente explicar com mais detalhes para eu responder melhor.
+        `,
+
+        `
+        🚀 Estou analisando sua pergunta.<br><br>
+
+        Posso ajudar com várias áreas de tecnologia e criação de aplicativos.
+        `
+
+    ];
+
+    return respostas[
+        Math.floor(
+            Math.random() *
+            respostas.length
+        )
+    ];
+}
+
+/* ENVIAR */
+
+async function sendMessage(){
+
+    const text =
+    input.value.trim();
+
+    if(text === ""){
+        return;
+    }
+
+    addMessage(
+        text,
+        "user"
+    );
+
+    input.value = "";
+
+    const typing =
+    createTyping();
+
+    await new Promise(resolve =>
+        setTimeout(resolve,1000)
+    );
+
+    typing.remove();
+
+    const response =
+    cortexAI(text);
+
+    addMessage(
+        response,
+        "bot"
+    );
+}
+
+/* FORM */
+
+form.addEventListener(
+"submit",
+function(e){
+
+    e.preventDefault();
+
+    sendMessage();
+});
+
+/* ENTER */
+
+input.addEventListener(
+"keydown",
+function(e){
+
+    if(e.key === "Enter"){
+
+        e.preventDefault();
+
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
